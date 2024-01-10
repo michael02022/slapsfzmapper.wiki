@@ -1,0 +1,38 @@
+# -ls / --list
+Write which kind are the elements from the filename based on the separator. This list is very important due to the esential data that implies.
+These lists of types of data only will be applied to filenames that has the same size of elements. For example, `-ls "name velraw c4"` is 3 elements of size, so it will only list the files that has the same size of elements in their filename:
+```
+================
+Piano_110_g4.wav
+================
+-sep "_"
+--------
+-ls  "name velraw c4"
+ |      v     v    v
+ └>  Piano _ 110 _ g5.wav
+           ^     ^
+          sep   sep
+OK -------------------
+
+================
+Piano_110_g4_rr2.wav
+================
+SKIPPED (ls has 3, this one 4)
+```
+
+The list of types of data are:
+## Root key
+### root
+The element is a number value, being the MIDI note of the sample, if it contains characters, those will be ignored (only will take the numbers.)
+### cN (c3, c4, c5, ...)
+This one is special, if you write `c4`, you are telling two things with this: this element is a **string** and, it represents a **note name** (C, D, E, F, G, A, B), and the center (MIDI note 60) for these note names is C4.
+
+It will detect automatically the MIDI equivalent of this. And it does supports very odd ways of note naming, such as (these examples) `F#4`, `F4#`, `EF4`, `EB4`, (yeah, for flat notes they used b/B or f/F)... This also includes lower case and upper case variants.
+
+Also, it can detect note names with trash/extra characters, like these ones:
+
+`(EF4)`
+`"G6dataBœ"`
+`"D 2   "`
+`"A 1"`
+`"C# 1"`
