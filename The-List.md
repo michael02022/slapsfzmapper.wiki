@@ -36,3 +36,16 @@ Also, it can detect note names with trash/extra characters, like these ones:
 `"D 2   "`
 `"A 1"`
 `"C# 1"`
+
+## Velocity
+### velraw
+Basically it works the same as root but applied to velocity numbers.
+
+### veldict
+This is for a specific string associated with a velocity value based on a dictionary. The dictionaries are found in the folder `dict` which contains three common templates (the typical dynamic notations). The syntax is very simple:
+```
+string=number
+```
+the default dictionary is `veldict_a.txt`, and if you want to specify a dictionary, use `-dict` or `--dictionary` and then write `"your_custom_dict"` which is refering to `your_custom_dict.txt` in the folder `dict`
+
+At the end It will be something like this: `-ls "root veldict" -dict "my_custom_dict"`
