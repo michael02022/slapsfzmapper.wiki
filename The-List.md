@@ -51,12 +51,12 @@ the default dictionary is `veldict_a.txt`, and if you want to specify a dictiona
 At the end It will be something like this: `-ls "root veldict" -dict "my_custom_dict"`
 
 ### veldyn
-This one is for non-specific velocity number, and more likely to a relative loudness. This means the lower value is the quiest one and the higher value is the loudest one in a sort manner. So, the tool has to generate a curve based on this and give a velocity value based on the result. The default curve is linear, the user can configure this with the `-crv / --curve` argument.
+This one is for non-specific velocity number, and more likely to a relative loudness (such as `vl1`, `vl2`, `vl3`, ...). This means the lower value is the quiest one and the higher value is the loudest one in a sort manner. So, the tool has to generate a curve based on this and give a velocity value based on the result. The default curve is linear, the user can configure this with the `-crv / --curve` argument.
 #### -crv / --curve
 You have some templates already, being `c-5` `c-4` `c-3` `c-2` `c-1` `c` `c+1` `c+2` `c+3` `c+4` `c+5` so you'll write `-crv "c+2"` to apply that curve for the velocities.
 Also, you can use custom numbers like this: `-crv "0.76"`, but it's very tricky to use.
 If you want a visual representation of these curves, check this website: https://sfzformat.com/misc/amp_velcurve_N_gen
 
-Another feature is, sometimes, due the curve starting at 1, some mappings won't sound good. Fqor this, the user can specify the floor for the curve, being a velocity value. If you write `-crv "c+2 20"` the curve will start at 20 instead of 1
+Another feature is, sometimes, due the curve starting at 1, some mappings won't sound good. For this, the user can specify the floor for the curve, being a velocity value. If you write `-crv "c+2 20"` the curve will start at 20 instead of 1
 ## Naming
 ### name
