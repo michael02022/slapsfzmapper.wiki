@@ -1,6 +1,8 @@
 ## -opt / --options
 Here you can see what kind of options you have to apply to the mapping.
 
+Usage: `-opt "metadata fix-endloop"`
+
 ### metadata
 Basically it reads the WAV/AIFF sample chunks inside of the file to get:
 * start loop
