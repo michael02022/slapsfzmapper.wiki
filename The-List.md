@@ -60,3 +60,35 @@ If you want a visual representation of these curves, check this website: https:/
 Another feature is, sometimes, due the curve starting at 1, some mappings won't sound good. For this, the user can specify the floor for the curve, being a velocity value. If you write `-crv "c+2 20"` the curve will start at 20 instead of 1
 ## Naming
 ### name
+Another special feature, it let you assign a string or a series of strings elements as the name of the sfz file (and therefore the filenames/mappings are listed based on that name), this is useful when you have a ton of diferent variations or versions of the same instrument inside a folder or those are different instruments.
+```
+================
+SaxAlto_Sus_vl1_G4.flac
+...
+SaxAlto_Vib_vl1_G4.flac
+...
+SaxAlto_Stac_vl1_G4.flac
+...
+SaxTenor_Sus_vl1_G4.flac
+...
+SaxTenor_Vib_vl1_G4.flac
+...
+SaxTenor_Stac_vl1_G4.flac
+...
+================
+-sep "_"
+--------
+-ls  "name name veldyn c4"
+ |    v     v     v     v
+ └>  Sax _ Sus _ vl1 _ G4.flac
+         ^     ^     ^
+        sep   sep   sep
+OK -------------------
+================
+SaxAlto_Sus.sfz written.
+SaxAlto_Vib.sfz written.
+SaxAlto_Stac.sfz written.
+SaxTenor_Sus.sfz written.
+SaxTenor_Vib.sfz written.
+SaxTenor_Stac.sfz written.
+```
