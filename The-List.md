@@ -60,7 +60,7 @@ If you want a visual representation of these curves, check this website: https:/
 Another feature is, sometimes, due the curve starting at 1, some mappings won't sound good. For this, the user can specify the floor for the curve, being a velocity value. If you write `-crv "c+2 20"` the curve will start at 20 instead of 1
 ## Naming
 ### name
-Another special feature, it let you assign a string or a series of strings elements as the name of the sfz file (and therefore the filenames/mappings are listed based on that name), this is useful when you have a ton of diferent variations or versions of the same instrument inside a folder or those are different instruments.
+Another special feature, it let you assign a string or a series of strings elements as the name of the sfz file (and therefore the filenames/mappings are listed based on that name), this is useful when you have a ton of diferent variations or versions of the same instrument inside a folder or those are different instruments. This is the only element that you can use it more than one time.
 ```
 ================
 SaxAlto_Sus_vl1_G4.flac
@@ -91,4 +91,25 @@ SaxAlto_Stac.sfz written.
 SaxTenor_Sus.sfz written.
 SaxTenor_Vib.sfz written.
 SaxTenor_Stac.sfz written.
+```
+## Round Robin
+### rr
+This is to assign a string element as the round robin of the sample and generates the round robin opcodes to each listed group inside of the sfz file. Works like `name` but modified for round robin.
+
+## Miscellaneous
+### ign (ignore)
+This one just ignores the string element. Normally data that we don't care or we don't need.
+
+Here a silly example:
+```
+GT_xd_BASS_a0_f_rr1.wav
+GT_xd_BASS_a0_f_rr2.wav
+GT_xd_BASS_a0_f_rr3.wav
+...
+GT_xd_ELEC_a2_f_rr1.wav
+GT_xd_ELEC_a2_f_rr2.wav
+GT_xd_ELEC_a2_f_rr3.wav
+...
+=====================
+-ls "name ign name c4 veldict rr"
 ```
